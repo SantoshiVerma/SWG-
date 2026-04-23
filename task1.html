@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Prime Number Generator</title>
+</head>
+
+<body>
+
+  <h2>Prime Number Generator</h2>
+
+  <input type="number" id="start" placeholder="Start"><br><br>
+  <input type="number" id="end" placeholder="End"><br><br>
+
+  <button onclick="generatePrime()">Generate</button>
+
+  <h3 id="output"></h3>
+
+  <script>
+    function isPrime(num) {
+      if (num <= 1) return false;
+
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    function generatePrime() {
+      let start = +document.getElementById("start").value;
+      let end = +document.getElementById("end").value;
+
+      let result = "";
+
+      for (let i = start; i <= end; i++) {
+        if (isPrime(i)) {
+          result += i + " ";
+        }
+      }
+
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+
+</body>
+
+</html>

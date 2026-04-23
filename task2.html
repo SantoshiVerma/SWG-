@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Marksheet Calculator</title>
+</head>
+
+<body>
+
+  <h2>Mark-Sheet Calculator</h2>
+
+  <input type="number" id="hindi" placeholder="Hindi"><br><br>
+  <input type="number" id="english" placeholder="English"><br><br>
+  <input type="number" id="maths" placeholder="Maths"><br><br>
+  <input type="number" id="science" placeholder="Science"><br><br>
+  <input type="number" id="art" placeholder="Art"><br><br>
+  <input type="number" id="computer" placeholder="Computer"><br><br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculate() {
+      let h = +document.getElementById("hindi").value;
+      let e = +document.getElementById("english").value;
+      let m = +document.getElementById("maths").value;
+      let s = +document.getElementById("science").value;
+      let a = +document.getElementById("art").value;
+      let c = +document.getElementById("computer").value;
+
+      let total = h + e + m + s + a + c;
+      let percentage = (total / 600) * 100;
+
+      let grade;
+      if (percentage >= 80) grade = "A";
+      else if (percentage >= 60) grade = "B";
+      else if (percentage >= 50) grade = "C";
+      else if (percentage >= 40) grade = "D";
+      else grade = "Fail";
+
+      document.getElementById("result").innerHTML =
+        "Total: " + total +
+        "<br>Percentage: " + percentage.toFixed(2) + "%" +
+        "<br>Grade: " + grade;
+    }
+  </script>
+
+</body>
+
+</html>
